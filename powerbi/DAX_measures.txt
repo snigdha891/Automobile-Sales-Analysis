@@ -1,0 +1,19 @@
+-- Create these measures in Power BI after loading CarSales.
+Total Revenue = SUM(CarSales[sellingprice])
+
+Cars Sold = DISTINCTCOUNT(CarSales[sale_id])
+
+Average Selling Price = AVERAGE(CarSales[sellingprice])
+
+Average MMR = AVERAGE(CarSales[mmr])
+
+Revenue vs MMR = [Total Revenue] - SUM(CarSales[mmr])
+
+Average Price Difference = AVERAGE(CarSales[price_difference])
+
+Average Price Difference % = AVERAGE(CarSales[price_difference_pct])
+
+Total Brands = DISTINCTCOUNT(CarSales[make])
+
+-- Optional calculated column:
+Vehicle Age = YEAR(CarSales[saledate]) - CarSales[year]
